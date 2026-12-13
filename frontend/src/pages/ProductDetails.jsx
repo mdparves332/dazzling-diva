@@ -11,6 +11,8 @@ import {
 } from "lucide-react";
 import "./ProductDetails.css";
 
+const API_URL = "/api/products";
+
 function ProductDetails() {
   const { id } = useParams();
 
@@ -26,9 +28,7 @@ function ProductDetails() {
         setLoading(true);
         setError("");
 
-        const response = await fetch(
-          `http://localhost:5000/api/products/${id}`
-        );
+        const response = await fetch(`${API_URL}/${id}`);
 
         const data = await response.json();
 
@@ -40,7 +40,7 @@ function ProductDetails() {
         setSelectedImage(data.product.images?.[0] || "");
         setQuantity(1);
       } catch (err) {
-        setError(err.message);
+        setError(err.message || "Unable to load product.");
       } finally {
         setLoading(false);
       }
@@ -184,8 +184,7 @@ Please confirm my order.
             </p>
 
             <p>
-              <strong>Availability:</strong>{" "}
-              {product.availability}
+              <strong>Availability:</strong> {product.availability}
             </p>
 
             <p>
@@ -253,15 +252,11 @@ Please confirm my order.
           )}
 
           {product.signature && (
-            <p className="product-signature">
-              {product.signature}
-            </p>
+            <p className="product-signature">{product.signature}</p>
           )}
 
           {product.colorNote && (
-            <p className="product-color-note">
-              {product.colorNote}
-            </p>
+            <p className="product-color-note">{product.colorNote}</p>
           )}
 
           <div className="quantity-section">
@@ -292,10 +287,7 @@ Please confirm my order.
 
           <div className="order-total">
             <strong>Total Price:</strong>
-
-            <span>
-              ৳{totalPrice.toLocaleString("en-BD")}
-            </span>
+            <span>৳{totalPrice.toLocaleString("en-BD")}</span>
           </div>
 
           <div className="order-buttons">

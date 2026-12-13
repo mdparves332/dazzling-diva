@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "/api/auth";
 
 function SignUp() {
   const navigate = useNavigate();
@@ -55,7 +55,9 @@ function SignUp() {
 
       navigate("/login");
     } catch (error) {
-      setMessage(error.message);
+      setMessage(
+        error.message || "Something went wrong. Please try again."
+      );
     } finally {
       setLoading(false);
     }
@@ -72,6 +74,7 @@ function SignUp() {
 
         <form onSubmit={handleSubmit}>
           <label>Full Name</label>
+
           <input
             type="text"
             name="fullName"
@@ -82,6 +85,7 @@ function SignUp() {
           />
 
           <label>Phone Number</label>
+
           <input
             type="tel"
             name="phoneNumber"
@@ -92,6 +96,7 @@ function SignUp() {
           />
 
           <label>Email Address</label>
+
           <input
             type="email"
             name="email"
@@ -102,6 +107,7 @@ function SignUp() {
           />
 
           <label>Password</label>
+
           <input
             type="password"
             name="password"
@@ -116,7 +122,11 @@ function SignUp() {
             Must be at least 6 characters
           </small>
 
-          {message && <div className="auth-error">{message}</div>}
+          {message && (
+            <div className="auth-error">
+              {message}
+            </div>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "CREATING ACCOUNT..." : "SIGN UP"}

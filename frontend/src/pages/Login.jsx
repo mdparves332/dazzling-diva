@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./Auth.css";
 
-const API_URL = "http://localhost:5000/api/auth";
+const API_URL = "/api/auth";
 
 function Login() {
   const navigate = useNavigate();
@@ -46,13 +46,14 @@ function Login() {
 
       localStorage.setItem("token", data.token);
       localStorage.setItem("user", JSON.stringify(data.user));
+
       window.dispatchEvent(new Event("userUpdated"));
 
       alert(`Welcome, ${data.user.fullName}!`);
 
       navigate("/");
     } catch (error) {
-      setMessage(error.message);
+      setMessage(error.message || "Something went wrong. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -69,6 +70,7 @@ function Login() {
 
         <form onSubmit={handleSubmit}>
           <label>Email Address</label>
+
           <input
             type="email"
             name="email"
@@ -79,6 +81,7 @@ function Login() {
           />
 
           <label>Password</label>
+
           <input
             type="password"
             name="password"
@@ -88,7 +91,11 @@ function Login() {
             required
           />
 
-          {message && <div className="auth-error">{message}</div>}
+          {message && (
+            <div className="auth-error">
+              {message}
+            </div>
+          )}
 
           <button type="submit" disabled={loading}>
             {loading ? "LOGGING IN..." : "LOG IN"}
